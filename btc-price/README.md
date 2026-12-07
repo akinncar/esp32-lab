@@ -58,6 +58,10 @@ python3 -m venv .venv && .venv/bin/pip install platformio
 .venv/bin/pio run -t upload
 ```
 
+Plug the cable into the board's **COM** USB-C port. Through the other one
+(**USB**) the upload works, but the board stays in download mode afterwards
+until you press **RST**, and the log doesn't come out there.
+
 The venv command is only needed once. To watch the log:
 
 ```bash

@@ -51,6 +51,13 @@ String grouped(long value, char separator) {
   return out;
 }
 
+// u8g2.setFont() switches back to drawing a background box behind each glyph,
+// which turns white text on the black header into white squares.
+void useFont(const uint8_t *font) {
+  u8g2.setFont(font);
+  u8g2.setFontMode(1);  // transparent: only the glyph's own pixels
+}
+
 void drawCentered(const char *text, int16_t baselineY) {
   u8g2.setCursor((display.width() - u8g2.getUTF8Width(text)) / 2, baselineY);
   u8g2.print(text);
@@ -64,10 +71,10 @@ void drawRight(const char *text, int16_t rightX, int16_t baselineY) {
 void drawHeader() {
   display.fillRect(0, 0, display.width(), 46, GxEPD_BLACK);
   u8g2.setForegroundColor(GxEPD_WHITE);
-  u8g2.setFont(u8g2_font_helvB18_tf);
+  useFont(u8g2_font_helvB18_tf);
   u8g2.setCursor(14, 32);
   u8g2.print("BITCOIN");
-  u8g2.setFont(u8g2_font_helvR14_tf);
+  useFont(u8g2_font_helvR14_tf);
   drawRight("BTC / USD", display.width() - 14, 30);
   u8g2.setForegroundColor(GxEPD_BLACK);
 }
@@ -78,9 +85,9 @@ void showMessage(const char *line1, const char *line2) {
   do {
     display.fillScreen(GxEPD_WHITE);
     drawHeader();
-    u8g2.setFont(u8g2_font_helvB18_tf);
+    useFont(u8g2_font_helvB18_tf);
     drawCentered(line1, 150);
-    u8g2.setFont(u8g2_font_helvR14_tf);
+    useFont(u8g2_font_helvR14_tf);
     drawCentered(line2, 185);
   } while (display.nextPage());
   display.powerOff();
@@ -106,13 +113,13 @@ void showPrice(const Price &price, bool fullRefresh) {
     const uint8_t *priceFonts[] = {u8g2_font_logisoso58_tr, u8g2_font_logisoso50_tr,
                                    u8g2_font_logisoso42_tr, u8g2_font_logisoso32_tr};
     for (const uint8_t *font : priceFonts) {
-      u8g2.setFont(font);
+      useFont(font);
       if (u8g2.getUTF8Width(usd.c_str()) <= display.width() - 28) break;
     }
     drawCentered(usd.c_str(), 142);
 
     // Arrow + 24 h change, centered together
-    u8g2.setFont(u8g2_font_helvB24_tf);
+    useFont(u8g2_font_helvB24_tf);
     const int16_t arrow = 18, gap = 12;
     int16_t x = (display.width() - (arrow + gap + u8g2.getUTF8Width(change))) / 2;
     const int16_t bottom = 198, top = bottom - arrow;
@@ -124,10 +131,10 @@ void showPrice(const Price &price, bool fullRefresh) {
     u8g2.print(change);
 
     display.drawFastHLine(14, 234, display.width() - 28, GxEPD_BLACK);
-    u8g2.setFont(u8g2_font_helvB18_tf);
+    useFont(u8g2_font_helvB18_tf);
     u8g2.setCursor(14, 272);
     u8g2.print(brl);
-    u8g2.setFont(u8g2_font_helvR14_tf);
+    useFont(u8g2_font_helvR14_tf);
     drawRight(updated, display.width() - 14, 270);
   } while (display.nextPage());
   // Not hibernate(): the panel has to keep the image for the next partial refresh
@@ -183,8 +190,6 @@ void setup() {
   display.init(115200, true, 2, false);  // 2 ms reset pulse, for Waveshare modules
   display.setRotation(0);                // landscape, 400x300
   u8g2.begin(display);
-  u8g2.setFontMode(1);
-  u8g2.setBackgroundColor(GxEPD_WHITE);
 
   showMessage("Connecting to Wi-Fi", WIFI_SSID);
 }
