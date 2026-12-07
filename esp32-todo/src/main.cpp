@@ -1,8 +1,6 @@
 #include <Arduino.h>
 
-// Press the BOOT button to change the color of the onboard RGB LED.
-
-const int BUTTON = 0;  // BOOT button (reads LOW while pressed)
+const int BUTTON = 0;
 
 const uint8_t COLORS[][3] = {
   {0, 0, 0},   // off
