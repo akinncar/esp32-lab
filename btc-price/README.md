@@ -38,11 +38,15 @@ CLK). If your module has a ninth pin, **PWR**, connect it to 3V3 too.
 
 ## Flash it
 
-Put your Wi-Fi name and password in `src/secrets.h` (git ignores it):
+The Wi-Fi name and password live in `.env`, which git ignores. This asks for
+them (the password stays hidden while you type) and writes the file:
 
 ```bash
-cp src/secrets.example.h src/secrets.h
+./set-wifi.sh
 ```
+
+You can also copy [.env.example](.env.example) to `.env` and edit it. The build
+stops with a message if `.env` is missing.
 
 Then, with the board plugged in over USB, from this folder:
 

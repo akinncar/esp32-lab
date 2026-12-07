@@ -7,7 +7,7 @@
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 
-#include "secrets.h"
+#include "wifi_env.h"  // generated from .env by scripts/wifi_env.py
 
 // Wiring (Waveshare e-paper -> ESP32-S3), see README.md
 #define EPD_MOSI 11  // DIN
@@ -195,7 +195,7 @@ void loop() {
 
   const char *problem = nullptr;
   Price price;
-  if (WiFi.status() != WL_CONNECTED && !connectWifi()) problem = "Wi-Fi failed, check src/secrets.h";
+  if (WiFi.status() != WL_CONNECTED && !connectWifi()) problem = "Wi-Fi failed, check .env";
   else if (!fetchPrice(price)) problem = "Couldn't get the price";
 
   if (!problem) {
